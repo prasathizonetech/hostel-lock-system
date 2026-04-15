@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Outpass</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+/* Glass Card */
+.form-box{
+    width:400px;
+    padding:35px;
+    border-radius:20px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,0.1);
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    color:white;
+    animation:fadeIn 0.8s ease;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* Inputs */
+textarea,
+input[type="file"]{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+/* Preview */
+.preview{
+    width:100%;
+    height:200px;
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:15px;
+    display:none;
+}
+
+.preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive */
+@media(max-width:450px){
+    .form-box{
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Create Outpass</h2>
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+        {% csrf_token %}
+
+        <textarea name="purpose" id="purpose" placeholder="Enter Purpose" required></textarea>
+
+        <div class="preview" id="previewBox">
+            <img id="previewImage">
+        </div>
+
+        <input type="file" 
+               name="image" 
+               id="imageInput"
+               accept="image/*" 
+               capture="environment" 
+               required>
+
+        <button type="submit">Submit Outpass</button>
+    </form>
+</div>
+
+<script>
+
+/* Image Preview */
+const imageInput = document.getElementById("imageInput");
+const previewBox = document.getElementById("previewBox");
+const previewImage = document.getElementById("previewImage");
+
+imageInput.addEventListener("change", function(){
+    const file = this.files[0];
+
+    if(file){
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+            previewImage.src = e.target.result;
+            previewBox.style.display = "block";
+        }
+
+        reader.readAsDataURL(file);
+    }
+});
+
+/* Simple Validation */
+function validateForm(){
+    const purpose = document.getElementById("purpose").value.trim();
+
+    if(purpose.length < 5){
+        alert("Purpose must be at least 5 characters.");
+        return false;
+    }
+
+    return true;
+}
+
+</script>
+
+</body>
+</html>

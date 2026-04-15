@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Screen</title>
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="icon" href="/img/security-system_11094162.png">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card" onclick="goToDetails('notview')">
+        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png">
+
+        <button onclick="goLogin()">Inside lock</button>
+        
+        <script>
+            function goLogin() {
+                window.location.href = "/html/insidelock.html";
+            }
+        </script>
+    </div>
+
+    <div class="card" onclick="goToDetails('view')">
+        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png">
+        <button onclick="goLogin()">Outside lock</button>
+        
+        <script>
+            function goLogin() {
+                window.location.href = "/html/insidelock.html";
+            }
+        </script>
+       
+    </div>
+
+    <div class="card" onclick="goToLogin()">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+       
+    </div> 
+
+</div>
+
+<script src="/js/home.js"></script>
+</body>
+</html>
